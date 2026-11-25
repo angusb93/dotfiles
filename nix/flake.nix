@@ -335,6 +335,7 @@
         modules = [
           configuration
           ./modules/nix-store.nix
+          ./modules/dev-caches.nix
           nix-homebrew.darwinModules.nix-homebrew
           {
             nix-homebrew = {
