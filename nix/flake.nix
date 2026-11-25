@@ -334,6 +334,7 @@
       darwinConfigurations."macbook" = nix-darwin.lib.darwinSystem {
         modules = [
           configuration
+          ./modules/nix-store.nix
           nix-homebrew.darwinModules.nix-homebrew
           {
             nix-homebrew = {
