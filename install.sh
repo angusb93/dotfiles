@@ -141,6 +141,7 @@ stow -R --target "$HOME" --no-folding ssh
 # tmux/theme.conf, starship.toml) are committed and stowed, so no regen needed -
 # only re-run this on a Mac when changing the palette.
 if [[ "$(uname)" == "Darwin" ]]; then
+  bash scripts/remove-pi-private-lookup.sh
   ./theme/apply.sh
 fi
 

@@ -229,44 +229,16 @@ API keys are never stored in this repo and never written to a config file on dis
 The repo holds only a 1Password *secret reference* - an `op://vault/item/field` pointer, which is useless without access to the vault - and the key itself is resolved at the moment it is needed.
 
 Secrets are read lazily rather than exported at shell start.
-An eager `op read` in `.zshrc` would fire a 1Password unlock prompt every time a terminal or tmux pane opens, so each integration instead resolves its key inside a thin wrapper function around the command that needs it.
-
 ### OpenRouter (pi)
 
-`.zshrc` wraps `pi` so that `OPENROUTER_API_KEY` is populated from 1Password only when pi actually launches.
-pi registers the OpenRouter provider from that variable alone, which is why there is no config file here carrying a provider block.
+Select Morty as the host in Paseo for OpenRouter sessions. Its daemon reads
+the Morty vault key at startup. Interactive Pi on Morty reads the same item
+at launch through its service account. Set `OPENROUTER_KEY_REF` on Morty
+if the item moves.
 
-Deliberately *not* used here: any `auth login` flow that persists the key.
-Those write it in plaintext into untracked machine-local state, which would have to be redone by hand on every machine - exactly what the golden rule at the top of `AGENTS.md` forbids.
-
-On morty the same key is resolved by the `paseo` user unit instead, once at daemon start, because a daemon has no interactive shell to wrap.
-paseo passes it down to every agent it launches.
-
-The item is addressed by ID rather than by title.
-Two items in the Private vault differ only by case (`OpenRouter`, an empty Google-sign-in login, and `Openrouter`, the API credential holding the key), and `op read` refuses to guess between them; an ID also survives a later rename.
-
-Override the pointer from `.env.local` if the key ever moves:
-
-```bash
-export OPENROUTER_KEY_REF="op://Private/<item-id-or-unique-title>/credential"
-```
-
-To verify the wiring end to end:
-
-```bash
-# not_ready without the wrapper, ready with it
-command pi auth check --provider openrouter
-pi auth check --provider openrouter
-```
-
-Check the credit balance backing the key with:
-
-```bash
-curl -s -H "Authorization: Bearer $(op read --no-newline "$OPENROUTER_KEY_REF")" \
-  https://openrouter.ai/api/v1/credits
-```
-
-Without credit a key can only reach `:free` models.
+On macOS, the shell launches Pi directly. Run `bash scripts/remove-pi-private-lookup.sh`
+once on the Mac to remove the old Private-vault command from Pi's local
+auth file. The macOS installer also runs this migration.
 
 ---
 
