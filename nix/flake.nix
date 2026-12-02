@@ -233,6 +233,7 @@
               # removed, the zap trashes ~/.paseo - the daemon keypair and every
               # pairing. Copy it out first.
               "paseo"
+              "superwhisper"
             ];
           };
           system = {
