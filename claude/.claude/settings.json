@@ -46,6 +46,12 @@
         "source": "github",
         "repo": "anthropics/claude-plugins-official"
       }
+    },
+    "rea": {
+      "source": {
+        "source": "github",
+        "repo": "morluto/rea"
+      }
     }
   },
   "outputStyle": "concise",
@@ -62,6 +68,7 @@
   "voiceEnabled": true,
   "enabledPlugins": {
     "figma@claude-plugins-official": true,
-    "coderabbit@claude-plugins-official": true
+    "coderabbit@claude-plugins-official": true,
+    "rea@rea": true
   }
 }

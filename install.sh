@@ -160,7 +160,16 @@ fi
 # in settings.json only flips a flag - the plugin itself still has to be pulled
 # from its marketplace, which otherwise means running /plugin install by hand on
 # every machine. Idempotent: an already-installed plugin is a no-op.
+# Register the declared GitHub marketplaces first: `claude plugin install
+# name@marketplace` only resolves a marketplace this machine already has, and a
+# fresh machine has none of the third-party ones (e.g. `rea`). Re-adding a known
+# marketplace is a no-op.
 if command -v claude &>/dev/null; then
+  while read -r repo; do
+    [[ -n "$repo" ]] || continue
+    claude plugin marketplace add "$repo" &>/dev/null ||
+      echo "⚠ could not add Claude Code marketplace $repo (continuing)"
+  done < <(jq -r '.extraKnownMarketplaces // {} | to_entries[] | .value.source | select(.source == "github") | .repo' "$claude_settings_repo")
   while read -r plugin; do
     [[ -n "$plugin" ]] || continue
     claude plugin install "$plugin" &>/dev/null ||
