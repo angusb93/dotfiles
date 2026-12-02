@@ -163,15 +163,19 @@ fi
 # Register the declared GitHub marketplaces first: `claude plugin install
 # name@marketplace` only resolves a marketplace this machine already has, and a
 # fresh machine has none of the third-party ones (e.g. `rea`). Re-adding a known
-# marketplace is a no-op.
+# marketplace changes nothing, but every one of these calls can go to the network
+# (Claude Code re-resolves npm-sourced plugins such as REA), so each step says
+# what it is doing rather than sitting silent on a slow link.
 if command -v claude &>/dev/null; then
   while read -r repo; do
     [[ -n "$repo" ]] || continue
+    echo "… Claude Code marketplace $repo"
     claude plugin marketplace add "$repo" &>/dev/null ||
       echo "⚠ could not add Claude Code marketplace $repo (continuing)"
   done < <(jq -r '.extraKnownMarketplaces // {} | to_entries[] | .value.source | select(.source == "github") | .repo' "$claude_settings_repo")
   while read -r plugin; do
     [[ -n "$plugin" ]] || continue
+    echo "… Claude Code plugin $plugin"
     claude plugin install "$plugin" &>/dev/null ||
       echo "⚠ could not install Claude Code plugin $plugin (continuing)"
   done < <(jq -r '.enabledPlugins // {} | to_entries[] | select(.value) | .key' "$claude_settings_repo")
