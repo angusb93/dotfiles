@@ -186,13 +186,22 @@
             };
           };
 
-          # Where the REA plugin's MCP server finds Ghidra and its JDK. The
-          # server inherits Claude Code's environment, so these must be set for
-          # every shell, not only interactive ones. Store paths are fine here:
-          # each rebuild rewrites them, so a restart picks up the new build.
           environment.variables = {
+            # Where the REA plugin's MCP server finds Ghidra and its JDK. The
+            # server inherits Claude Code's environment, so these must be set for
+            # every shell, not only interactive ones. Store paths are fine here:
+            # each rebuild rewrites them, so a restart picks up the new build.
             GHIDRA_INSTALL_DIR = "${pkgs.ghidra}/lib/ghidra";
             JAVA_HOME = "${pkgs.jdk25.home}";
+
+            # Node's dual-stack connect gives each address 250 ms, then aborts
+            # it. Over a distant VPN a TCP connect takes longer (263 ms to
+            # registry.npmjs.org on 2026-12-02) and the VPN silently drops the
+            # IPv6 addresses DNS lists first, so every attempt was cut off and
+            # npm failed with ETIMEDOUT after ~80 s. A 1 s budget per address,
+            # trying IPv4 first, fixes that and keeps the IPv6 fallback. Needs
+            # Node 22.1+ (or 20.13+): older Node refuses to start with these.
+            NODE_OPTIONS = "--network-family-autoselection-attempt-timeout=1000 --dns-result-order=ipv4first";
           };
 
           # Set up environment variables for pkg-config
