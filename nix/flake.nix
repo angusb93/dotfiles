@@ -49,6 +49,11 @@
             pkgs.bun
             pkgs.go
             pkgs.lua
+            # Standalone Node for MCP servers launched with a bare `node`, such
+            # as the REA plugin. Projects still pin their own through mise; this
+            # is what the mise shim falls through to outside them. REA accepts
+            # only 22.23.4+, 24.22.1+ or 26.12.1+, so keep it on the LTS line.
+            pkgs.nodejs
             pkgs.pnpm
             pkgs.typescript
             pkgs.yarn
@@ -88,6 +93,13 @@
             pkgs.prettier
             pkgs.shfmt
             pkgs.stylua
+
+            # Reverse engineering: the native provider for the REA Claude Code
+            # plugin (claude/.claude/settings.json). REA needs Ghidra 12.2+ on
+            # JDK 25+. nixpkgs builds Ghidra from source, so this package ships
+            # the arm64 decompiler that the upstream release zip leaves out.
+            pkgs.ghidra
+            pkgs.jdk25
 
             # Cloud & infra
             pkgs.bore-cli
@@ -172,6 +184,15 @@
               StandardOutPath = "/tmp/adaptive-brightness.log";
               StandardErrorPath = "/tmp/adaptive-brightness.log";
             };
+          };
+
+          # Where the REA plugin's MCP server finds Ghidra and its JDK. The
+          # server inherits Claude Code's environment, so these must be set for
+          # every shell, not only interactive ones. Store paths are fine here:
+          # each rebuild rewrites them, so a restart picks up the new build.
+          environment.variables = {
+            GHIDRA_INSTALL_DIR = "${pkgs.ghidra}/lib/ghidra";
+            JAVA_HOME = "${pkgs.jdk25.home}";
           };
 
           # Set up environment variables for pkg-config
