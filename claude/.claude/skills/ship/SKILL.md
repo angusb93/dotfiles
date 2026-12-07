@@ -11,6 +11,46 @@ You drive everything yourself with `git` and `gh`.
 Never merge the PR; merging is the user's call.
 If the user wants the PR driven all the way into the default branch, that is the `ship-merge` skill, which runs this whole pipeline and then keeps going.
 
+## Factory repositories
+
+Check this first: if the repository's top folder has `.factory/config.yml` and `command -v factory` succeeds, the Somnia Factory is the reviewer there and this section replaces phases 1, 2, 3 and 5.
+Phase 0, phase 4 and Finish still apply.
+Read `factory help review` and `factory help land` before using a flag you have not used.
+
+Two changes to phase 0:
+
+- Once the branch has been pushed, bring the base in with `git merge origin/<default-branch>` rather than a rebase.
+  `factory land` never force-pushes, and a review carries over a merged-in base without reviewing again.
+- `factory auth status` must show github, claude and somnia.
+  Exit 77 from any command means a credential is missing: stop and tell the user.
+  Never run `factory auth login`.
+
+Then:
+
+1. **Review before anything is pushed.**
+   Run `factory review --local` from the top folder, in one Bash call with a timeout of 15 minutes or more, or in the background.
+   Exit 0 is a pass, 2 asks for changes, 3 is inconclusive (run it once more, then report).
+2. **On changes, fix and review again.**
+   Run `factory review --local --fix`.
+   It edits the working tree and never commits, so read its diff against the intent, run the repository's tests and lint, then commit.
+   A finding that challenges a deliberate decision is an `intent` finding: handle it as phase 1's "Responding to it" says, and revert that part of the fix if the intent wins.
+   Review again; later rounds only re-check what changed.
+   Stop after 4 rounds that still ask for changes and report what is left.
+3. **Open the pull request approved.**
+   Run `factory land --no-merge --wait 600`.
+   It reuses the saved pass, pushes, opens the pull request (or uses the open one) and waits for the Somnia Factory App's approval.
+   Exit 0 means approved; exit 4 means not approved, with the reason printed.
+   Then set the body with `gh pr edit --body`: `## Intent`, `## What changed`, `## Testing`.
+4. **Run phase 4** for CI and conflicts.
+   A fix pushed there moves the head, so go back to step 1: the approval is for a reviewed head only.
+5. **Threads.**
+   Findings fixed before the push never become threads.
+   If any thread is open on the pull request, from a person or from the Factory's own review, handle it with phase 5 steps 3 to 5.
+   The Factory resolves its own threads once a push fixes them; never resolve a person's.
+
+A pull request in a GitHub stack: `factory land` is unproven on stacks.
+Review each one with `factory review <pr>` and merge with `gh stack merge`, as the repository's `CLAUDE.md` says.
+
 ## Token discipline
 
 This skill runs long waits against chatty APIs, and every byte of output you pull into your context is paid for again on every subsequent call.
