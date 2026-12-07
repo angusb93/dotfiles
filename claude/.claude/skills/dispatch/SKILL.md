@@ -16,8 +16,8 @@ Between the two, no session should need the user.
 Take the tasks from the arguments or the user's message.
 If the user says "from Linear" or gives no list, pull their assigned, unstarted issues and propose a batch, smallest and most independent first.
 
-A small, self-contained bug in a repository the Somnia Factory builds does not need a local session.
-Propose handing it over with `factory implement "<description>" --yes` instead, list those separately in the reply, and file them only on the user's yes.
+Where the repo's `CLAUDE.md` names a way to hand a ticket to an automated builder, a small, self-contained bug does not need a local session.
+Propose handing those over instead, list them separately in the reply, and file them only on the user's yes.
 Keep local sessions for work that needs this machine or the user's context.
 
 Drop or merge tasks that touch the same files.
@@ -46,8 +46,7 @@ A task that cannot fill part 2 is not ready: ask the user about that one task an
    If the work needs more than one, the session builds a stack, bottom first, each piece mergeable on its own.
 5. **Permissions.** Commit, push, open the PR, resolve review threads, and merge when the repo's rules allow it, all without asking.
    Follow the repo's own `CLAUDE.md` for anything it reserves for a human, such as money paths.
-   In a repository with `.factory/config.yml`, the session finishes with the `ship-merge` skill's "Factory repositories" steps: `factory review --local` until it passes, then `factory land`, or `factory land --no-merge` and a `## Waiting on Angus` section when the diff touches `paths.merge.deny`.
-   It never merges with `gh pr merge` there.
+   Where the repo's `CLAUDE.md` names its own tool for reviewing and landing, the session finishes with that and never merges by hand.
 6. **Parking rule.** Do not message the user.
    For a reversible choice, pick, proceed, and record the choice.
    For a choice only the user can make (product direction, an irreversible action, missing access), write it to the PR description under a `## Waiting on Angus` heading with the options, your pick, the evidence and the risk, then carry on with everything that does not depend on it.

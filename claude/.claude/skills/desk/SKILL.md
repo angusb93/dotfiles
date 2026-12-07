@@ -32,9 +32,9 @@ Check the PR, the CI run or the diff before repeating that something is done.
 Do these without asking, following the repo's own `CLAUDE.md` and the user's standing rules:
 
 - A PR that is green, has zero unresolved threads and is not on a path the repo reserves for a human: merge it.
-  In a repository with `.factory/config.yml`, "merge it" means `factory land` run on its branch in its worktree, which reuses the saved review and merges only an approved head; never `gh pr merge`.
-  A PR there with no Factory approval at its head is not ready: run `factory review <pr>` and treat a result that asks for changes like review comments.
-  A PR whose diff touches `paths.merge.deny` in that file is a decision for the list, grouped under one merge-approval question, and on the user's yes it is landed the same way.
+  Where the repo's `CLAUDE.md` names its own tool for landing, "merge it" means that tool, never a plain `gh pr merge`.
+  A PR the repo's reviewer has not approved at its current head is not ready: get it reviewed first.
+  A PR the repo reserves for a person is a decision for the list, grouped under one merge-approval question.
 - A PR with review comments: have its session address and resolve them, or do it here if the session is gone.
 - A failed or stalled session: restart it with its contract and what went wrong.
 - A session whose PR merged: offer it for archive in the reply, and archive only on the user's yes.

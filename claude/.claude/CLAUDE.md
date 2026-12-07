@@ -19,25 +19,10 @@ These are common instructions for Angus's agents across all scenarios.
 - Apply that same high standard to engineering excellence: lint, test failures, and test flakiness.
   If you see one, even if it is not caused by what you are working on right now, still get it fixed.
 
-## Reviewing and landing: the factory CLI
+## Reviewing and landing
 
-In a repository with `.factory/config.yml`, use `factory` (the Somnia Factory's CLI) to review and land work.
-Run it from the repository's top folder, and read `factory <command> --help` before using a flag you have not used.
-
-- Review a branch before pushing it: `factory review --local`.
-  Exit 0 is a pass, 2 asks for changes, 3 is inconclusive (run it again).
-- Fix what a review found: `factory review --local --fix`, then check the diff, run the tests and commit.
-- Land a branch with everything committed: `factory land`.
-  Exit 0 is landed or queued, 2 asks for changes (fix, commit, land again), 3 is inconclusive, 4 is not approved or GitHub will not merge it yet.
-- A diff that touches `paths.merge.deny` in `.factory/config.yml` is Angus's to merge.
-  Use `factory land --no-merge` and park it, unless he told you to merge that change.
-- Never merge with `gh pr merge` in such a repository.
-  If the Factory's approval does not arrive, stop and say so.
-- A review takes minutes: give these commands a timeout of 15 minutes or more.
-- Never run `factory auth login`.
-  Exit 77 means a missing credential: ask Angus to sign in.
-
-The `ship`, `ship-merge`, `dispatch` and `desk` skills carry the detail.
+When a repository's own `CLAUDE.md` names a tool or skill for reviewing and landing work, use it rather than reviewing or merging by hand.
+Follow that file on which merges wait for Angus, and never work around it with a plain `gh pr merge`.
 
 ## Communication
 
