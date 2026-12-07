@@ -15,7 +15,7 @@ mkdir -p "$HOME/bin"
 # untracked here and belong in ~/.ssh/config.d/*.conf). Only the named file is
 # touched - never the directory - so ssh keys and known_hosts are left alone.
 repo_root=$(pwd -P)
-for f in .zshrc .ssh/config .config/mise/config.toml; do
+for f in .zshrc .zshenv .ssh/config .config/mise/config.toml; do
   target="${HOME:?}/$f"
   [[ -e "$target" && ! -L "$target" ]] || continue
   # $target itself is not a symlink, but a PARENT of it can be: stow folds

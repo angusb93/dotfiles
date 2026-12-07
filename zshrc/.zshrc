@@ -23,10 +23,7 @@ if [[ "$OSTYPE" == darwin* ]]; then
 else
   export PNPM_HOME="$HOME/.local/share/pnpm"
 fi
-# npm's default global prefix is Node's own directory, which is the read-only Nix
-# store, so `npm i -g` (and CLIs that update themselves with it) failed with
-# EACCES. Point it at a directory we own.
-export NPM_CONFIG_PREFIX="$HOME/.local/share/npm-global"
+# NPM_CONFIG_PREFIX is set in .zshenv, so non-interactive shells get it too.
 # /run/current-system/sw/bin is the Nix profile path on both nix-darwin and NixOS.
 # pnpm 11+ links global bins into $PNPM_HOME/bin and refuses `pnpm add -g` when
 # that is not on PATH; $PNPM_HOME itself still holds bins from older pnpm.
