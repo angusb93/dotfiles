@@ -45,6 +45,18 @@ These rules apply to every response, including the reports subagents hand back.
 - When an answer has to be long, structure it to be skimmed.
   Lead each bullet or section with its point, not with the context for the point.
 
+## Token efficiency
+
+Angus's usage limits are the scarce resource, and a long session pays for its whole history on every turn.
+
+- Never print unbounded output: cap searches and logs with `head`, `cut -c1-200`, `grep -l` or `grep -c`, and read a file by line range, not whole.
+  A single uncapped grep once put 500 KB into context.
+- Send bulky reading (large files, many-file searches, CI logs) to a subagent and keep only its conclusions.
+- Do not re-read a file just edited, or re-run a check whose result is already known.
+- Use the cheapest model and effort that fits: Sonnet at normal effort for routine edits and checks, Opus only for design and money-path work.
+- When a task is finished, say so and suggest a fresh session for the next one rather than carrying a long history forward.
+- Run reviews and other paid tools once per head, reusing a saved result where the tool offers one.
+
 ## Angus's Opinions
 
 When you are working on something that would benefit from being informed by Angus's viewpoints, read ~/OPINIONS.md to understand them.
