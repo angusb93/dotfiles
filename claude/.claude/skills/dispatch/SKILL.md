@@ -47,11 +47,22 @@ A task that cannot fill part 2 is not ready: ask the user about that one task an
 5. **Permissions.** Commit, push, open the PR, resolve review threads, and merge when the repo's rules allow it, all without asking.
    Follow the repo's own `CLAUDE.md` for anything it reserves for a human, such as money paths.
    Where the repo's `CLAUDE.md` names its own tool for reviewing and landing, the session finishes with that and never merges by hand.
+   **The session ends when one review has passed and the PR is open or queued to land.**
+   It does not wait for CI, watch the PR, or answer later comments: the app's Auto-fix and the next `/desk` cover those.
 6. **Parking rule.** Do not message the user.
    For a reversible choice, pick, proceed, and record the choice.
    For a choice only the user can make (product direction, an irreversible action, missing access), write it to the PR description under a `## Waiting on Angus` heading with the options, your pick, the evidence and the risk, then carry on with everything that does not depend on it.
    If truly stuck, stop and write up why in the same place.
    `/desk` reads that heading.
+
+Every brief also carries the budget, because review passes and wide reading are where a session's tokens go:
+
+- **One review.** The repo's own review tool runs once per head, and is re-run only after fixing what it found.
+  No `simplify`, `code-review`, `pr-audit` or ad hoc reviewer subagents on top of it: they repeat the same review at several times the cost.
+- **Cheapest model that fits.** Sonnet at medium effort by default, for the session and for the review tool where it takes a model.
+  Opus only for money paths and design calls the repo's `CLAUDE.md` marks as needing it.
+- **Read narrowly, in batches.** Read files by line range, cap search output, and send independent reads in one message rather than one per turn.
+- **No forks.** A fork copies the whole conversation; hand bulky reading to a fresh subagent with a short brief, or do it inline.
 
 Also tell each session to keep a decision log when the task will take more than an hour: a `decisions.tsv` with the columns `ts`, `phase`, `decision`, `why`, `evidence`, `result`, one row per decision point.
 If the pstack plugin is installed, its `show-me-your-work` skill defines this format.
