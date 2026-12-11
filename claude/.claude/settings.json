@@ -8,6 +8,7 @@
     "pr": ""
   },
   "permissions": {
+    "allow": ["Bash(factory:*)"],
     "deny": [
       "mcp__Sanity__publish_documents",
       "mcp__Sanity__unpublish_documents",
