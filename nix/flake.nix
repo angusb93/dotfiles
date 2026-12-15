@@ -264,6 +264,12 @@
               # pairing. Copy it out first.
               "paseo"
               "superwhisper"
+              # Kiwix - offline reader for the Wikipedia, iFixit and Gutenberg
+              # ZIMs on the grab-bag drive (kiwix/ on the COLD volume), for a
+              # power cut. Installed ahead of time because it can't be
+              # downloaded once the power is out. Cask because nixpkgs' `kiwix`
+              # is the Linux-only Qt app; this is Kiwix's own macOS app.
+              "kiwix"
             ];
           };
           system = {
