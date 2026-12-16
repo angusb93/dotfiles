@@ -40,15 +40,20 @@ if [[ $- == *i* ]]; then
   ZSH_CACHE="$HOME/.cache/zsh"
   mkdir -p "$ZSH_CACHE"
 
-  # Lazy/Cached loader for hooks
+  # Cached loader for hooks, keyed on the binary's resolved path.
+  # Nix store files all have mtime 1970, so an mtime check never notices an
+  # upgrade; the cache then points at a garbage-collected store path.
   load_hook() {
     local name="$1"
     local cmd="$2"
     local cache_file="$ZSH_CACHE/$name.zsh"
+    local stamp_file="$ZSH_CACHE/$name.src"
     local bin_path="$(command -v "${cmd%% *}" 2>/dev/null)"
+    [[ -z "$bin_path" ]] && return
+    local real_path="${bin_path:A}"
 
-    if [[ ! -f "$cache_file" ]] || [[ -n "$bin_path" && "$bin_path" -nt "$cache_file" ]]; then
-      eval "$cmd" > "$cache_file" 2>/dev/null
+    if [[ ! -s "$cache_file" || "$(<"$stamp_file" 2>/dev/null)" != "$real_path" ]]; then
+      eval "$cmd" > "$cache_file" 2>/dev/null && print -r -- "$real_path" > "$stamp_file"
     fi
     source "$cache_file"
   }
