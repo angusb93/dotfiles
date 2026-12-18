@@ -263,6 +263,12 @@
               # removed, the zap trashes ~/.paseo - the daemon keypair and every
               # pairing. Copy it out first.
               "paseo"
+              # Rex terminal/multiplexer, on trial alongside Ghostty + tmux.
+              # Cask rather than Rex's own Nix flake, which ships only the CLI
+              # on macOS. Like paseo above, the cask links its bundled `rex`
+              # CLI into $HOMEBREW_PREFIX/bin, so the CLI always matches the
+              # auto-updating app; a Nix copy would shadow it via .zshrc PATH.
+              "rex-app"
               "superwhisper"
               # Kiwix - offline reader for the Wikipedia, iFixit and Gutenberg
               # ZIMs on the grab-bag drive (kiwix/ on the COLD volume), for a
